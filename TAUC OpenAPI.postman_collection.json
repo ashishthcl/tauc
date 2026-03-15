@@ -1,0 +1,6176 @@
+{
+  "info": {
+    "_postman_id": "788afbbc-b431-45fe-b918-83866393c4ee",
+    "name": "TAUC OpenAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "37000892"
+  },
+  "item": [
+    {
+      "name": "Device Information",
+      "item": [
+        {
+          "name": "Get Device ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var data = JSON.parse(responseBody);\r",
+                  "if (data.errorCode == 0) {\r",
+                  "    pm.environment.set(\"deviceId\", data.result.deviceId);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-information/device-id?sn={{sn}}&mac={{mac}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-information",
+                "device-id"
+              ],
+              "query": [
+                {
+                  "key": "sn",
+                  "value": "{{sn}}"
+                },
+                {
+                  "key": "mac",
+                  "value": "{{mac}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Info",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-information/device-info/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-information",
+                "device-info",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Device Management",
+      "item": [
+        {
+          "name": "Get Pre-Configuration Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/preconfiguration-status/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "preconfiguration-status",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Profile Provisioning",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/service-provisioning/{{networkId}}?profileName&deviceModel",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "service-provisioning",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "profileName",
+                  "value": null,
+                  "description": "test"
+                },
+                {
+                  "key": "deviceModel",
+                  "value": null,
+                  "description": "EX821v"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get PPPoE Configured Status With Credentials",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/pppoe-credentials/configured-status/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "pppoe-credentials",
+                "configured-status",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "includeCredentials",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get PPPoE Credentials",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/pppoe-credentials/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "pppoe-credentials",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify PPPoE Credentials",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"username\",\r\n    \"password\": \"password\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/pppoe-credentials/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "pppoe-credentials",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Network Transmit Power (Aginet version)",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/wifi-transmit-power/{{networkId}}?band=0",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "wifi-transmit-power",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": null,
+                  "disabled": true
+                },
+                {
+                  "key": "band",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify Network Transmit Power (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"radioBands\": [\r\n        {\r\n            \"band\": 1,\r\n            \"transmitPower\": \"HIGH\"\r\n        }\r\n    ],\r\n    \"bandsteeringEnable\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/wifi-transmit-power/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "wifi-transmit-power",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Block Client (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"mac\": \"12:34:56:ab:cd:ef\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/{{networkId}}/client/tr/block",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "{{networkId}}",
+                "client",
+                "tr",
+                "block"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unblock Client (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"mac\": \"12:34:56:ab:cd:ef\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/{{networkId}}/client/tr/unblock",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "{{networkId}}",
+                "client",
+                "tr",
+                "unblock"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Remote Management Info (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/remote-management/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "remote-management",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": null,
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set Remote Management Info (Aginet version)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"manageViaHttp\": true,\r\n    \"manageViaHttps\": true,\r\n    \"remoteByAll\": false,\r\n    \"remoteIPs\": \"111.111.111.112/0,31.232.43.241/32\",\r\n    \"remoteIPRanges\": \"111.33.33.33-111.33.33.111\",\r\n    \"portForHttp\": 1234,\r\n    \"portForHttps\": 2345,\r\n    \"duration\": 100,\r\n    \"durationEnable\": true,\r\n    \"urlValidityDuration\" : 5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/remote-management/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "remote-management",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add IPTV Service (Aginet version)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"iptvBasicSettings\": {\r\n        \"wanType\": \"AUTO\",\r\n        \"connectionName\": \"test\",\r\n        \"enableThisEntry\": true,\r\n        \"enableVlan\": true,\r\n        \"vlanId\": 100,\r\n        \"vlanPriority\": 0,\r\n        \"iptvMulticastEnable\": true,\r\n        \"multicastVlanId\": 5\r\n    },\r\n    \"interfaceBinding\": {\r\n        \"enableBySsid\": true,\r\n        \"selectedSsid\": [\r\n            \"test\"\r\n        ],\r\n        \"disableDhcpService\": true,\r\n        \"deviceBindingInfo\": [\r\n            {\r\n                \"deviceMac\": \"mac\",\r\n                \"selectedLan\": [\r\n                    \"LAN1\"\r\n                ]\r\n            }\r\n        ]\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/iptv/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "iptv",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Supported LAN Ports (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/supported-lan-ports/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "supported-lan-ports",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "false",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get 2.4 GHz Channel (Deco version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/2g-channel/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "2g-channel",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get 2.4 GHz Channel (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/2g-channel/{{deviceId}}?refresh=1",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "2g-channel",
+                "{{deviceId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "1",
+                  "description": "There are two kinds of GET interfaces. Normal get: the value is 0, which means to get data directly from the database; Refresh: the value is 1, which means to get the latest data from the device. The default value is 0."
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get 5 GHz Channel (Deco version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/5g-channel/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "5g-channel",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get 5 GHz Channel (Aginet version)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/5g-channel/{{deviceId}}?refresh=1",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "5g-channel",
+                "{{deviceId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "1",
+                  "description": "There are two kinds of GET interfaces. Normal get: the value is 0, which means to get data directly from the database; Refresh: the value is 1, which means to get the latest data from the device. The default value is 0."
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Wi-Fi SSID (Deco version)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/wifi-ssid/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "wifi-ssid",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Wi-Fi SSID (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/wifi-ssid/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "wifi-ssid",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Guest Wi-Fi SSID (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/guest-wifi-ssid/{{networkId}}?refresh=1",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "guest-wifi-ssid",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "1",
+                  "description": "There are two kinds of GET interfaces. Normal get: the value is 0, which means to get data directly from the database; Refresh: the value is 1, which means to get the latest data from the device. The default value is 0."
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify Wi-Fi SSID (Deco version)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"main\": {\r\n        \"ssid\": \"1234567\",\r\n        \"enableHideSsid\": true\r\n    }\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/wifi-ssid/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "wifi-ssid",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify Wi-Fi SSID (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"main\": {\r\n        \"bandInfoList\": [\r\n            {\r\n                \"ssid\": \"12345678888\",\r\n                \"multiId\": 15,\r\n                \"enableHideSsid\": true\r\n            },\r\n            {\r\n                \"ssid\": \"12345678888\",\r\n                \"multiId\": 1,\r\n                \"enableHideSsid\": false\r\n            }\r\n        ]\r\n    },\r\n    \"guestSsidList\": [\r\n        {\r\n            \"multiId\": 18,\r\n            \"ssid\": \"12345678888_guest\",\r\n            \"enableHideSsid\": true\r\n        }\r\n    ],\r\n    \"multiSsidList\": [\r\n        {\r\n            \"multiId\": 2,\r\n            \"ssid\": \"12345678888\",\r\n            \"enableHideSsid\": true\r\n        }\r\n    ]\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/wifi-ssid/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "wifi-ssid",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify Guest Wi-Fi SSID (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"guestSsidList\": [\r\n        {\r\n            \"band\": \"6GHz\",\r\n            \"ssid\": \"12345678888\",\r\n            \"enableHideSsid\": true\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/guest-wifi-ssid/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "guest-wifi-ssid",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify Wi-Fi Password (Deco version)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"main\": {\r\n        \"password\": \"null\",\r\n        \"security\": \"wpa2\"\r\n    }\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/wifi-password/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "wifi-password",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify Wi-Fi Password (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"main\": {\r\n        \"bandInfoList\": [{\r\n                \"multiId\": 1,\r\n                \"password\": \"12345678\"\r\n        }\r\n        ]\r\n    },\r\n    \"guestSsidList\": [\r\n        {\r\n            \"multiId\": 6,\r\n            \"password\": \"12345678\"\r\n        }\r\n    ]\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/wifi-password/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "wifi-password",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Wi-Fi Password (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": "true"
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": "false"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/wifi-password/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "wifi-password",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify 2.4 GHz Channel (Deco version)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"main\":{\r\n        \"enable\": true,\r\n        \"selectedChannel\": 4\r\n    }\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/2g-channel/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "2g-channel",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify 2.4 GHz Channel (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"main\": {\r\n    \"multiId\": 1,\r\n    \"enable\": true,\r\n    \"selectedChannel\": \"0\",\r\n    \"selectedBandwidth\": \"40MHz\"\r\n  }\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/2g-channel/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "2g-channel",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify 5 GHz Channel (Deco version)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"main\": {\r\n        \"enable\": true\r\n    },\r\n    \"guest\": {\r\n        \"enable\": true\r\n    }\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/5g-channel/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "5g-channel",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify 5 GHz Channel (Aginet version)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"main\": {\r\n      \"multiId\": 3,\r\n      \"selectedChannel\": 0\r\n  }\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/5g-channel/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "5g-channel",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get 6 GHz Channel (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/6g-channel/{{deviceId}}?refresh=1",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "6g-channel",
+                "{{deviceId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify 6 GHz Channel (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"multiSsidList\": [\r\n        {\r\n            \"multiId\": 10,\r\n            \"enable\": false\r\n        }\r\n    ],\r\n    \"main\": {\r\n        \"multiId\": 10,\r\n        \"enable\": false,\r\n        \"selectedBandwidth\": \"Auto\",\r\n        \"selectedChannel\": 0\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/6g-channel/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "6g-channel",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Security (Deco version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/security/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "security",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Security (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/security/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "security",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify 2.4 GHz Security (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"main\": {\r\n        \"multiId\": 15,\r\n        \"security\": \"WPA3-Personal\",\r\n        \"password\": \"abc123123\"\r\n    },\r\n    \"multiSsidList\": [\r\n        {\r\n            \"multiId\": 16,\r\n            \"security\": \"WPA3-Personal\",\r\n            \"password\": \"abc123123\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/2g-security/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "2g-security",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify 5 GHz Security (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"main\": {\r\n        \"multiId\": 15,\r\n        \"security\": \"WPA3-Personal\",\r\n        \"password\": \"abc123123\"\r\n    },\r\n    \"multiSsidList\": [\r\n        {\r\n            \"multiId\": 16,\r\n            \"security\": \"WPA3-Personal\",\r\n            \"password\": \"abc123123\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/5g-security/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "5g-security",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify 6 GHz Security (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"main\": {\r\n        \"multiId\": 15,\r\n        \"security\": \"WPA3-Personal\",\r\n        \"password\": \"abc123123\"\r\n    },\r\n    \"multiSsidList\": [\r\n        {\r\n            \"multiId\": 16,\r\n            \"security\": \"WPA3-Personal\",\r\n            \"password\": \"abc123123\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/6g-security/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "6g-security",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reboot All (Deco version)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/reboot-all/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "reboot-all",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reboot All (Aginet version)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/reboot-all/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "reboot-all",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reboot Device List (Deco version)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceIdList\":[       \r\n         \"{{deviceId}}\"\r\n        ]\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/reboot/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "reboot",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reboot Device List (Aginet version)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceIdList\":[\r\n        \"{{deviceId}}\"\r\n    ]\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/reboot/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "reboot",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset All (Deco version)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/reset-all/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "reset-all",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset All (Aginet version)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/reset-all/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "reset-all",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Device List (Deco version)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceIdList\":[\r\n        \"testDeviceId\"\r\n    ]\r\n}\r\n"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/reset-re/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "reset-re",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Device List (Aginet version)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceIdList\": [\r\n        \"testDeviceId\"\r\n    ]\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/reset-re/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "reset-re",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get SIP Account (Deco version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/telephony/sip-account/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "telephony",
+                "sip-account",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get SIP Account (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/sip-account/{{networkId}}?refresh=0",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "sip-account",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set SIP Account (Deco version)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"telephoneNumberList\": [\r\n        {\r\n            \"phoneNumber\": \"123456789\",\r\n            \"registrarAddress\": \"Address\",\r\n            \"authenticationId\": \"authenticationId\",\r\n            \"password\": \"password\",\r\n            \"registrarPort\": 1000,\r\n            \"sipProxy\": \"1.1.1.1\",\r\n            \"sipProxyPort\": 2000,\r\n            \"outboundProxy\": \"2.2.2.2\",\r\n            \"outboundProxyPort\": 3000,\r\n            \"registerOutboundProxy\": false\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/telephony/sip-account/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "telephony",
+                "sip-account",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set SIP Account (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sipAuthInfoList\": [\r\n        {\r\n            \"phoneId\": 1,\r\n            \"number\": \"811234566\",\r\n            \"account\": \"111\",\r\n            \"password\": \"hello123\",\r\n            \"enable\": 0,\r\n            \"registrarAddress\": \"test\",\r\n            \"registrarPort\": 1,\r\n            \"sipProxy\": \"test\",\r\n            \"sipProxyPort\": 1,\r\n            \"outboundProxy\": \"test\",\r\n            \"outboundProxyPort\": 1,\r\n            \"registerViaOutboundProxy\": true\r\n        }\r\n    ],\r\n    \"digitMap\": \"[2-7]XXXXXXX|80XXXXXXX|8[1-9]XXXXXX|900XXXXXXXX|90[1-9]XXXXX|9[1-8]XXXXXX|109|100X+T|1[08]8X|11X|12XXXX|133|1357|*133X.T|*1357X.T|180XX|184XX|1850XX|18XXXXX|99X|20X.T|9003X+T|[0-1]XXX+T|#XX|*XX|*X#|X.T\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/sip-account/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "sip-account",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset SIP Account (Deco version)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"phoneNumbers\": [\r\n        \"12345678\"\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/telephony/sip-account-reset/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "telephony",
+                "sip-account-reset",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset SIP Account (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"phoneIds\":[\r\n        1,\r\n        2,\r\n        3\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/sip-account-reset/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "sip-account-reset",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get SIP Options (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/sip-options/{{deviceId}}?refresh=0",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "sip-options",
+                "{{deviceId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set SIP Options (Aginet version)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"keepAliveInterval\": 20\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/sip-options/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "sip-options",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Enable SIP Options (Aginet version)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"keepAliveEnable\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/sip-options/enable/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "sip-options",
+                "enable",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get DhcpServerv4Reservation List (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": "false"
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": ""
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/ip-reservation/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "ip-reservation",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create DhcpServerv4Reservation Entry (Aginet version)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": "true"
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": "true"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"ip\": \"192.168.0.146\",\r\n    \"mac\": \"001122334456\",\r\n    \"enable\": \" \"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/ip-reservation/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "ip-reservation",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete DhcpServerv4Reservation Entry (Aginet version)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": ""
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": ""
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/ip-reservation/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "ip-reservation",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify DhcpServerv4Reservation Entry (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": ""
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": ""
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 1,\r\n    \"ip\": \"192.168.88.1\",\r\n    \"enable\": true,\r\n    \"description\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/ip-reservation/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "ip-reservation",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Port Forwarding List (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/port-forwarding-list/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "port-forwarding-list",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Port Forwarding Entry (Aginet version)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"interfaceName\": \"ipoe_0_0_d\",\r\n    \"serviceType\": \"DNS\",\r\n    \"externalPort\": \"65\",\r\n    \"internalIp\": \"192.168.0.1\",\r\n    \"internalPort\": \"\",\r\n    \"protocol\": \"all\",\r\n    \"status\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/port-forwarding-entry/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "port-forwarding-entry",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Port Forwarding Entry (Aginet version)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": "false"
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": "true"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"portForwardingId\": \"1\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/port-forwarding-entry/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "port-forwarding-entry",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify Port Forwarding Entry (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": ""
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": ""
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"portForwardingId\": \"1\",\r\n    \"interfaceName\": \"\",\r\n    \"serviceType\": \"\",\r\n    \"externalPort\": \"\",\r\n    \"internalPort\": \"\",\r\n    \"protocol\": \"\",\r\n    \"status\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/port-forwarding-entry/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "port-forwarding-entry",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify Port Forwarding Entry Status (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": ""
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": ""
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"portForwardingId\": \"1\",\r\n    \"status\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/port-forwarding-entry-status/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "port-forwarding-entry-status",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get UPnP List (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/upnp-list/{{networkId}}?refresh=false",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "upnp-list",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UPnP Enable (Aginet version)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/upnp/enable/{{networkId}}?upnpEnable=true",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "upnp",
+                "enable",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "upnpEnable",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get DMZ Host (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/dmz-host/{{networkId}}?refresh=true",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "dmz-host",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set DMZ Host (Aginet version)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/dmz-host/{{networkId}}?dmzHost={{host}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "dmz-host",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "dmzHost",
+                  "value": "{{host}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DMZ Enable (Aginet version)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/dmz/enable/{{networkId}}?dmzEnable=true",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "dmz",
+                "enable",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "dmzEnable",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Ethernet IfNameAlias List (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/ethernet-interface-list/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "ethernet-interface-list",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "0",
+                  "description": "There are two kinds of GET interfaces. Normal get: the value is 0, which means to get data directly from the database; Refresh: the value is 1, which means to get the latest data from the device. The default value is 0.",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get IP Interface List (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/ip-interface-list/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "ip-interface-list",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "1",
+                  "description": "There are two kinds of GET interfaces. Normal get: the value is 0, which means to get data directly from the database; Refresh: the value is 1, which means to get the latest data from the device. The default value is 0.",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upgrade Device Firmware (Aginet version)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/firmware-update/{{deviceId}}?externalFirmwareFileURL={{url}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "firmware-update",
+                "{{deviceId}}"
+              ],
+              "query": [
+                {
+                  "key": "externalFirmwareFileURL",
+                  "value": "{{url}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upgrade Device Firmware Result (Aginet version)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/firmware-update?taskId",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "firmware-update"
+              ],
+              "query": [
+                {
+                  "key": "taskId",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get VoIP Info (Deco version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/telephony/voip/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "telephony",
+                "voip",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set VoIP Info (Deco version)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sipService\": true,\r\n    \"telephonyDeviceList\": [\r\n        {\r\n            \"id\": \"1\",\r\n            \"deviceName\": \"deviceName\",\r\n            \"numbersForOutgoingCalls\": \"Auto\",\r\n            \"vadSupport\": true,\r\n            \"numbersForIncomingCalls\": [\r\n                \"1\"\r\n            ]\r\n        }\r\n    ],\r\n    \"sipDscp\": \"AF13\",\r\n    \"rtpDscp\": \"AF13\",\r\n    \"dtmfRelay\": \"RFC2833\",\r\n    \"registryRetryInterval\": 50,\r\n    \"registryExpirationTime\": 500,\r\n    \"noAnswerTime\": 10,\r\n    \"t38Support\": true,\r\n    \"endWithSharp\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/deco/telephony/voip/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "deco",
+                "telephony",
+                "voip",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get MLO AP (Aginet version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/mlo-ap/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "mlo-ap",
+                "{{deviceId}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modify MLO AP (Aginet version)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"enable\": true,\r\n    \"enableBandList\": [\r\n        \"5GHz\",\r\n        \"6GHz\"\r\n    ],\r\n    \"ssid\": \"test\",\r\n    \"security\": \"WPA3-Personal\",\r\n    \"password\": \"12345678\",\r\n    \"enableHideSsid\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/mlo-ap/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "mlo-ap",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Device Asset Management",
+      "item": [
+        {
+          "name": "Add Asset",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sn\": \"exampleSN\",\r\n    \"mac\": \"exampleMAC\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-asset-management/device",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-asset-management",
+                "device"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Batch Adding Assets",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"assets\": [\r\n    {\r\n      \"sn\": \"exampleSN\",\r\n      \"mac\": \"exampleMAC\"\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-asset-management/devices",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-asset-management",
+                "devices"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Asset",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"asset\": {\r\n        \"sn\": \"exampleSN\",\r\n        \"mac\": \"exampleMAC\"\r\n    },\r\n    \"deletionType\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-asset-management/device/delete",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-asset-management",
+                "device",
+                "delete"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Batch Deleting Assets",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"assets\": [\r\n        {\r\n            \"sn\": \"exampleSN\",\r\n            \"mac\": \"exampleMAC\"\r\n        }\r\n    ],\r\n    \"deletionType\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-asset-management/devices/delete",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-asset-management",
+                "devices",
+                "delete"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Batch Task Result",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-asset-management/devices/devices-result/{{taskId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-asset-management",
+                "devices",
+                "devices-result",
+                "{{taskId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Restore Asset From Recycle Bin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sn\": \"exampleSN\",\r\n    \"mac\": \"exampleMAC\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-asset-management/device/restore",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-asset-management",
+                "device",
+                "restore"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Service Activation Services",
+      "item": [
+        {
+          "name": "Add Network",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var data = JSON.parse(responseBody);\r",
+                  "if (data.errorCode == 0) {\r",
+                  "    pm.environment.set(\"networkId\", data.result.id);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"networkName\": \"FTTP123456\",\r\n    \"username\": \"20012345\",\r\n    \"meshUnitList\": [\r\n        {\r\n            \"sn\": \"{{sn}}\",\r\n            \"mac\": \"{{mac}}\"\r\n        }\r\n    ],\r\n    \"tags\": [\r\n        {\r\n            \"name\": \"AccessType\",\r\n            \"value\": \"FTTP/SoGEA/MPF/FTTC\"\r\n        },\r\n        {\r\n            \"name\": \"TTBOrderId\",\r\n            \"value\": \"00123456\"\r\n        },\r\n        {\r\n            \"name\": \"HasVOIP\",\r\n            \"value\": \"Yes/No\"\r\n        }\r\n    ],\r\n    \"preConfig\": {\r\n        \"operationMode\": \"Router\",\r\n\r\n        \"sipUserInfo\": {\r\n            \"phoneNumber\": \"+44158287XXXX\",\r\n            \"account\": \"+44158287XXXX\",\r\n            \"password\": \"HQ5Z8lb99p+++++\"\r\n        },\r\n        \"voipInfo\": {\r\n            \"voipEnable\": true,\r\n            \"registrarAddress\": \"allipvoice.uk\",\r\n            \"registrarPort\": 5060,\r\n            \"sipProxy\": \"0.0.0.0\",\r\n            \"sipProxyPort\": 5060,\r\n            \"outboundProxy\": \"partner.allipvoice.uk\",\r\n            \"outboundProxyPort\": 5060,\r\n            \"registerViaOutboundProxy\": true,\r\n            \"digitMap\": \"112|19[2-5]|1x.t|[2-8]x.t|9x.t|0xx.t|*x.t\"\r\n        }\r\n\r\n    }\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/service-activation-services/network",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "service-activation-services",
+                "network"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Batch Adding Network",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var data = JSON.parse(responseBody);\r",
+                  "if (data.errorCode == 0) {\r",
+                  "    pm.environment.set(\"taskId\", data.result.taskId);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\r\n    {\r\n        \"networkName\": \"test\",\r\n        \"username\": \"test\",\r\n        \"meshUnitList\": [\r\n            {\r\n                \"sn\": \"{{sn}}\",\r\n                \"mac\": \"{{mac}}\"\r\n            }\r\n        ],\r\n        \"tags\": [\r\n            {\r\n                \"name\": \"test\",\r\n                \"value\": \"test\"\r\n            }\r\n        ],\r\n        \"preConfig\": {\r\n            \"operationMode\": \"Router\",\r\n            \"internet\": {\r\n                \"type\": \"dynamic_ip\"\r\n            },\r\n            \"wireless\": {\r\n                \"ssid\": \"654321\",\r\n                \"password\": \"123456\"\r\n            }\r\n        }\r\n    },\r\n    {\r\n        \"networkName\": \"123456\",\r\n        \"meshUnitList\": [\r\n            {\r\n                \"sn\": \"123456\",\r\n                \"mac\": \"123456\"\r\n            }\r\n        ]\r\n    }\r\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/service-activation-services/networks",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "service-activation-services",
+                "networks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Batch Adding Result",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/service-activation-services/networks-result/{{taskId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "service-activation-services",
+                "networks-result",
+                "{{taskId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Network List",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"networkIds\":[{{networkId}}]\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/service-activation-services/network-list",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "service-activation-services",
+                "network-list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Establish Network",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"networkId\": 12345678,\r\n    \"meshInfo\": [\r\n        {\r\n            \"sn\": \"exampleSN\",\r\n            \"mac\": \"exampleMAC\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/service-activation-services/establish/network",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "service-activation-services",
+                "establish",
+                "network"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Establish Network Result",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/service-activation-services/establish/network?networkId={{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "service-activation-services",
+                "establish",
+                "network"
+              ],
+              "query": [
+                {
+                  "key": "networkId",
+                  "value": "{{networkId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Inventory Management",
+      "item": [
+        {
+          "name": "Get All Inventory",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {}
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/inventory-management/all-inventory?page=0&pageSize=10",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "inventory-management",
+                "all-inventory"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inactivated Inventory",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/inventory-management/inactive-inventory?page=0&pageSize=10",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "inventory-management",
+                "inactive-inventory"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get NAT Locked Inventory",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/inventory-management/nat-locked-inventory?page=0&pageSize=10",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "inventory-management",
+                "nat-locked-inventory"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Network System Management",
+      "item": [
+        {
+          "name": "Get Network Info By PPPoE Username",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/network-info/pppoe-username?page=0&pageSize=10&username=test",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "network-info",
+                "pppoe-username"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                },
+                {
+                  "key": "username",
+                  "value": "test"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Network Name",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var data = JSON.parse(responseBody);\r",
+                  "if (data.errorCode == 0) {\r",
+                  "    pm.environment.set(\"networkId\", data.result.id);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/name?sn={{sn}}&mac={{mac}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "name"
+              ],
+              "query": [
+                {
+                  "key": "sn",
+                  "value": "{{sn}}"
+                },
+                {
+                  "key": "mac",
+                  "value": "{{mac}}"
+                },
+                {
+                  "key": "wanMac",
+                  "value": null,
+                  "disabled": true
+                },
+                {
+                  "key": "publicIp",
+                  "value": null,
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "    "
+          },
+          "response": []
+        },
+        {
+          "name": "Get Network ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var data = JSON.parse(responseBody);\r",
+                  "if (data.errorCode == 0) {\r",
+                  "    pm.environment.set(\"networkId\", data.result[0].id);\r",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/id?networkName={{networkName}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "id"
+              ],
+              "query": [
+                {
+                  "key": "networkName",
+                  "value": "{{networkName}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Tagged Network List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/tagged-network-list?name&value",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "tagged-network-list"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": null
+                },
+                {
+                  "key": "value",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Network Status",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/status/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "status",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User-Defined Tag",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/tag",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "tag"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Network Details",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var data = JSON.parse(responseBody);\r",
+                  "if (data.errorCode == 0) {\r",
+                  "    pm.environment.set(\"deviceId\", data.result.network.meshUnitList[0].deviceId);\r",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/details/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "details",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Mesh RE",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"meshUnitList\": [\r\n      {\r\n          \"sn\": \"{{sn}}\",\r\n          \"mac\": \"{{mac}}\"\r\n      }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/mesh-re/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "mesh-re",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Mesh RE",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"meshUnitList\": [\r\n      {\r\n          \"sn\": \"{{sn}}\",\r\n          \"mac\": \"{{mac}}\"\r\n      }\r\n    ]\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/mesh-re/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "mesh-re",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Network",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/network/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "network",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Network Name",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"networkName\": \"test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/name/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "name",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Network",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"network\":{\r\n        \"networkName\": \"test\",\r\n        \"username\": \"TEST\",\r\n        \"meshUnitList\": [\r\n            {\r\n                \"sn\": {{sn}},\r\n                \"mac\": {{mac}}\r\n            }\r\n        ],\r\n        \"tags\": [\r\n            {\r\n                \"value\": \"Test1\",\r\n                \"name\": \"User Defined 1\"\r\n            }\r\n        ]\r\n    },\r\n    \"preConfigEnable\": true,\r\n    \"preConfig\": {\r\n        \"operationMode\": \"Router\",\r\n        \"internet\": {\r\n            \"type\": \"pppoe\",\r\n            \"username\": \"ttt\",\r\n            \"password\": \"ttt\"\r\n        },\r\n        \"wireless\": {\r\n            \"ssid\": \"654321\",\r\n            \"password\": \"123456\"\r\n        }\r\n    }\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/network/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "network",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Network Name List",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/network-name-list/{{networkStatus}}?page=0&pageSize=100",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "network-name-list",
+                "{{networkStatus}}"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "100"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Network Name List V2",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/network-name-list?page=0&pageSize=100",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "network-name-list"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "100"
+                },
+                {
+                  "key": "networkStatus",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "sn",
+                  "value": null,
+                  "disabled": true
+                },
+                {
+                  "key": "mac",
+                  "value": null,
+                  "disabled": true
+                },
+                {
+                  "key": "wanMac",
+                  "value": null,
+                  "disabled": true
+                },
+                {
+                  "key": "publicIp",
+                  "value": null,
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "NAT Lock Mesh Controller",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/block/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "block",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "NAT Unlock Mesh Controller",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/unblock/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "unblock",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get HomeShield Subscription Status (Deco version)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/homeshield-status/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "homeshield-status",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Subscribe HomeShield",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/homeshield-subscribe/{{networkId}}?serviceType=1",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "homeshield-subscribe",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "serviceType",
+                  "value": "1",
+                  "description": "Indicates the Homeshield service type to query, including\n•    1: Security+ service\n•    2: Advanced Parental Control service\n•    3: Homeshield Pro service"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unsubscribe HomeShield",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/homeshield-unsubscribe/{{networkId}}?serviceType=1",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "homeshield-unsubscribe",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "serviceType",
+                  "value": "1",
+                  "description": "Indicates the Homeshield service type to query, including\n•    1: Security+ service\n•    2: Advanced Parental Control service\n•    3: Homeshield Pro service"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "HomeShield Statistic",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/homeshield-statistic?startTimestamp={{startTimestamp}}&endTimestamp={{endTimestamp}}&intervalType=0&serviceType=1",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "homeshield-statistic"
+              ],
+              "query": [
+                {
+                  "key": "startTimestamp",
+                  "value": "{{startTimestamp}}"
+                },
+                {
+                  "key": "endTimestamp",
+                  "value": "{{endTimestamp}}"
+                },
+                {
+                  "key": "intervalType",
+                  "value": "0",
+                  "description": "Statistical type，including 0-Day 1-Week 2-Month 3-Quarter(when startTimestamp is set, intervalType is day by default.)"
+                },
+                {
+                  "key": "serviceType",
+                  "value": "1",
+                  "description": "Indicates the Homeshield service type to query, including\n•    1: Security+ service\n•    2: Advanced Parental Control service\n•    3: Homeshield Pro service"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get HomeShield Subscription Status List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/homeshield-status-list/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "homeshield-status-list",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Network Map Url",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"keywords\": [\r\n        \"111111\"\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-system-management/redirect-network-map",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-system-management",
+                "redirect-network-map"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Diagnostics",
+      "item": [
+        {
+          "name": "Diagnostics",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var data = JSON.parse(responseBody);\r",
+                  "if (data.errorCode == 0) {\r",
+                  "    pm.environment.set(\"taskId\", data.result.taskId);\r",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\t\"taskType\": \"NSLookupTest\",\r\n\t\"taskParams\":{\r\n        \"wanInterface\":\"Default Route\",\r\n        \"host\":\"8.8.8.8\",\r\n        \"dnsServer\":\"8.8.8.8\",\r\n        \"advanced\":{\r\n                \"repeatTimes\":3,\r\n                \"timeouts\":5000\r\n        }\r\n    }\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/diagnostics/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "diagnostics",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Diagnostics Result",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"taskId\": \"{{taskId}}\"\r\n}"
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/diagnostics/result/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "diagnostics",
+                "result",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Key Parameter Period Log",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/diagnostics/kp-logs/{{networkId}}?startTimestamp={{startTimestamp}}&endTimestamp={{endTimestamp}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "diagnostics",
+                "kp-logs",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "startTimestamp",
+                  "value": "{{startTimestamp}}"
+                },
+                {
+                  "key": "endTimestamp",
+                  "value": "{{endTimestamp}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Network Data Collection",
+      "item": [
+        {
+          "name": "Get WAN Info",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {}
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-data-collection/wan-info/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-data-collection",
+                "wan-info",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Network Clients",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {}
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-data-collection/network-clients/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-data-collection",
+                "network-clients",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Network Clients With MLO",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-data-collection/network-clients/{{networkId}}/mlo",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-data-collection",
+                "network-clients",
+                "{{networkId}}",
+                "mlo"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Mesh Topology Data",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-data-collection/mesh-topology-data/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-data-collection",
+                "mesh-topology-data",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Deco Network Clients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-data-collection/network-clients/deco/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-data-collection",
+                "network-clients",
+                "deco",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Deco Network Clients V2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-data-collection/network-clients/deco/v2/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-data-collection",
+                "network-clients",
+                "deco",
+                "v2",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Network Devices Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-data-collection/network-devices-info/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-data-collection",
+                "network-devices-info",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Network Topology Data Collection",
+      "item": [
+        {
+          "name": "Get All Client Alert Count",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-topology-data-collection/aginet/client-alert-count/{{networkId}}?startTimestamp={{startTimestamp}}&endTimestamp={{endTimestamp}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-topology-data-collection",
+                "aginet",
+                "client-alert-count",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "startTimestamp",
+                  "value": "{{startTimestamp}}"
+                },
+                {
+                  "key": "endTimestamp",
+                  "value": "{{endTimestamp}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Client Wi-Fi Metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-topology-data-collection/aginet/client-wifi-metrics/{{networkId}}?startTimestamp={{startTimestamp}}&endTimestamp={{endTimestamp}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-topology-data-collection",
+                "aginet",
+                "client-wifi-metrics",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "startTimestamp",
+                  "value": "{{startTimestamp}}"
+                },
+                {
+                  "key": "endTimestamp",
+                  "value": "{{endTimestamp}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Mesh Node Alert Count",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-topology-data-collection/aginet/mesh-node-alert-count/{{networkId}}?startTimestamp={{startTimestamp}}&endTimestamp={{endTimestamp}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-topology-data-collection",
+                "aginet",
+                "mesh-node-alert-count",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "startTimestamp",
+                  "value": "{{startTimestamp}}"
+                },
+                {
+                  "key": "endTimestamp",
+                  "value": "{{endTimestamp}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Mesh Node Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-topology-data-collection/aginet/mesh-node-health-check/{{networkId}}?startTimestamp={{startTimestamp}}&endTimestamp={{endTimestamp}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-topology-data-collection",
+                "aginet",
+                "mesh-node-health-check",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "startTimestamp",
+                  "value": "{{startTimestamp}}"
+                },
+                {
+                  "key": "endTimestamp",
+                  "value": "{{endTimestamp}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Mesh Node Wi-Fi Metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-topology-data-collection/aginet/mesh-node-wifi-metrics/{{networkId}}?startTimestamp={{startTimestamp}}&endTimestamp={{endTimestamp}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-topology-data-collection",
+                "aginet",
+                "mesh-node-wifi-metrics",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "startTimestamp",
+                  "value": "{{startTimestamp}}"
+                },
+                {
+                  "key": "endTimestamp",
+                  "value": "{{endTimestamp}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Wi-Fi Client Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-topology-data-collection/aginet/client-health-check/{{networkId}}?startTimestamp={{startTimestamp}}&endTimestamp={{endTimestamp}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-topology-data-collection",
+                "aginet",
+                "client-health-check",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "startTimestamp",
+                  "value": "{{startTimestamp}}"
+                },
+                {
+                  "key": "endTimestamp",
+                  "value": "{{endTimestamp}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Wi-Fi Management Data Collection",
+      "item": [
+        {
+          "name": "Get All Client Wi-Fi Kpi Metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/wifi-manage-data-collection/aginet/client-wifi-kpi-metrics/{{networkId}}?startTimestamp={{startTimestamp}}&endTimestamp={{endTimestamp}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "wifi-manage-data-collection",
+                "aginet",
+                "client-wifi-kpi-metrics",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "startTimestamp",
+                  "value": "{{startTimestamp}}"
+                },
+                {
+                  "key": "endTimestamp",
+                  "value": "{{endTimestamp}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Mesh Node Wi-Fi Kpi Metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/wifi-manage-data-collection/aginet/mesh-node-wifi-kpi-metrics/{{networkId}}?startTimestamp={{startTimestamp}}&endTimestamp={{endTimestamp}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "wifi-manage-data-collection",
+                "aginet",
+                "mesh-node-wifi-kpi-metrics",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "startTimestamp",
+                  "value": "{{startTimestamp}}"
+                },
+                {
+                  "key": "endTimestamp",
+                  "value": "{{endTimestamp}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Wi-Fi Alerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/wifi-manage-data-collection/aginet/alert-info/{{networkId}}?startTimestamp={{startTimestamp}}&endTimestamp={{endTimestamp}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "wifi-manage-data-collection",
+                "aginet",
+                "alert-info",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "startTimestamp",
+                  "value": "{{startTimestamp}}"
+                },
+                {
+                  "key": "endTimestamp",
+                  "value": "{{endTimestamp}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Wi-Fi Metric Collect Config",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/wifi-manage-data-collection/aginet/wifi-metric-collect-config",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "wifi-manage-data-collection",
+                "aginet",
+                "wifi-metric-collect-config"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Network Health Score",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/wifi-manage-data-collection/aginet/network-health-score/{{networkId}}?startTimestamp={{startTimestamp}}&endTimestamp={{endTimestamp}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "wifi-manage-data-collection",
+                "aginet",
+                "network-health-score",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "startTimestamp",
+                  "value": "{{startTimestamp}}"
+                },
+                {
+                  "key": "endTimestamp",
+                  "value": "{{endTimestamp}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TR-181 Data Model Data Collection",
+      "item": [
+        {
+          "name": "Get Extension Set",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/tr181-data-model-data-collection/aginet/{{deviceId}}/{{uriPath}}?refresh=0",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "tr181-data-model-data-collection",
+                "aginet",
+                "{{deviceId}}",
+                "{{uriPath}}"
+              ],
+              "query": [
+                {
+                  "key": "refresh",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set Extension Set",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"trTreeEntryList\": [\r\n        {\r\n            \"path\": \"Device.WiFi.SSID.1.SSID\",\r\n            \"value\": \"test\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/tr181-data-model-data-collection/aginet/{{deviceId}}/{{uriPath}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "tr181-data-model-data-collection",
+                "aginet",
+                "{{deviceId}}",
+                "{{uriPath}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Extension Set",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/tr181-data-model-data-collection/aginet/{{deviceId}}/{{path}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "tr181-data-model-data-collection",
+                "aginet",
+                "{{deviceId}}",
+                "{{path}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cpe Swap",
+      "item": [
+        {
+          "name": "Set SIP VoIP",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sipAuthInfoList\": [\r\n        {\r\n            \"enable\": 1,\r\n            \"account\": \"\",\r\n            \"password\": \"\",\r\n            \"number\": \"\",\r\n            \"registerViaOutboundProxy\": true,\r\n            \"outboundProxyPort\": 1,\r\n            \"outboundProxy\": \"\",\r\n            \"sipProxyPort\": 1,\r\n            \"sipProxy\": \"\",\r\n            \"registrarPort\":1,\r\n            \"registrarAddress\": \"\",\r\n            \"phoneId\": 1\r\n        }\r\n    ],\r\n    \"digitMap\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/cpe-swapping-setting/sip-voip/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "cpe-swapping-setting",
+                "sip-voip",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get SIP VoIP",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/cpe-swapping-setting/sip-voip/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "cpe-swapping-setting",
+                "sip-voip",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set Wireless",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"bandSteering\": true,\r\n    \"band2g4Password\": \"\",\r\n    \"band5gPassword\": \"\",\r\n    \"band5gSsidName\": \"\",\r\n    \"band2g4SsidName\": \"\",\r\n    \"band2g4Channel\": 0,\r\n    \"band2g4Security\": \"\",\r\n    \"band5gSecurity\": \"\",\r\n    \"band5gChannel\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/cpe-swapping-setting/wireless/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "cpe-swapping-setting",
+                "wireless",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Wireless",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/cpe-swapping-setting/wireless/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "cpe-swapping-setting",
+                "wireless",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set LAN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"ipAddress\": \"\",\r\n    \"subnetMask\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/cpe-swapping-setting/lan/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "cpe-swapping-setting",
+                "lan",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get LAN",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/cpe-swapping-setting/lan/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "cpe-swapping-setting",
+                "lan",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set DHCP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"enable\": true,\r\n    \"ipPoolStart\": \"\",\r\n    \"ipPoolEnd\": \"\",\r\n    \"leaseTime\": 10,\r\n    \"primaryDnsServer\": \"\",\r\n    \"reservedClient\": [\r\n        {\r\n            \"mac\": \"\",\r\n            \"ip\": \"\",\r\n            \"enable\": false\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/cpe-swapping-setting/dhcp/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "cpe-swapping-setting",
+                "dhcp",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get DHCP",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Required-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              },
+              {
+                "key": "Disposable-Network-Control-Access",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/device-management/aginet/cpe-swapping-setting/dhcp/{{deviceId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "device-management",
+                "aginet",
+                "cpe-swapping-setting",
+                "dhcp",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RMA",
+      "item": [
+        {
+          "name": "Restore CFG (Aginet version)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var data = JSON.parse(responseBody);\r",
+                  "if (data.errorCode == 0) {\r",
+                  "    pm.environment.set(\"taskId\", data.result.taskId);\r",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {}
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"targetDeviceId\": \"\",\r\n    \"cfgFileUrl\": \"\",\r\n    \"account\": \"\",\r\n    \"password\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/rma/restore-cfg",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "rma",
+                "restore-cfg"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Restore Result (Aginet version)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/rma/restore-result?taskId={{taskId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "rma",
+                "restore-result"
+              ],
+              "query": [
+                {
+                  "key": "taskId",
+                  "value": "{{taskId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Backup CFG (Aginet version)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"targetDeviceId\": \"\",\r\n    \"cfgFileUrl\": \"\",\r\n    \"account\": \"\",\r\n    \"password\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/rma/backup-cfg",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "rma",
+                "backup-cfg"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Container Application License",
+      "item": [
+        {
+          "name": "Enable Sense",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/container-application-license/aginet/sense/enable/{{networkId}}?enable",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "container-application-license",
+                "aginet",
+                "sense",
+                "enable",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "enable",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Sense Activation Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/container-application-license/aginet/sense-activation-status/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "container-application-license",
+                "aginet",
+                "sense-activation-status",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Sense License Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/container-application-license/aginet/sense-license-status/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "container-application-license",
+                "aginet",
+                "sense-license-status",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Install Container Du",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"profileId\": \"123456\",\r\n    \"profileName\": \"name\",\r\n    \"action\": 1,\r\n    \"deviceModel\": \"EX821v\",\r\n    \"executionEnvironment\": \"AUTO\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/container-application-license/aginet/control/du/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "container-application-license",
+                "aginet",
+                "control",
+                "du",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List All Container Profiles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/container-application-license/aginet/container-profile-list?page=0&pageSize=10",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "container-application-license",
+                "aginet",
+                "container-profile-list"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                },
+                {
+                  "key": "fuzzyWord",
+                  "value": "test",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "name,asc",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set Sense License Key",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"key\": \"1234567\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/container-application-license/aginet/sense-license-key/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "container-application-license",
+                "aginet",
+                "sense-license-key",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set Sense Reset Key",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"key\": \"1234567\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/container-application-license/aginet/sense-reset-key/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "container-application-license",
+                "aginet",
+                "sense-reset-key",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Terminate Sense License Key",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/container-application-license/aginet/terminate-sense-license-key/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "container-application-license",
+                "aginet",
+                "terminate-sense-license-key",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Terminate Sense Service",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/container-application-license/aginet/terminate-sense-service/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "container-application-license",
+                "aginet",
+                "terminate-sense-service",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Uninstall Sense DU",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/container-application-license/aginet/sense/uninstall/{{networkId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "container-application-license",
+                "aginet",
+                "sense",
+                "uninstall",
+                "{{networkId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "F-Secure Subscription Management",
+      "item": [
+        {
+          "name": "Apply for F-Secure License",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sn\": \"{{sn}}\",\r\n    \"mac\": \"{{mac}}\",\r\n    \"productType\": \"0\",\r\n    \"userEmail\": \"test1@mail.com\",\r\n    \"firstName\": \"Test\",\r\n    \"lastName\": \"TEST\",\r\n    \"applyFrom\": \"TEST\",\r\n    \"automaticApproval\": true,\r\n    \"termsAndPrivacyPolicyAcceptedByEndUser\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/f-secure/apply",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "f-secure",
+                "apply"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete F-Secure Account",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sn\": \"{{sn}}\",\r\n    \"mac\": \"{{mac}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/f-secure/delete-account",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "f-secure",
+                "delete-account"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deliver Sense License Key With Sn Mac",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sn\": \"{{sn}}\",\r\n    \"mac\": \"{{mac}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/f-secure/set-sense-license-key-with-sn-mac",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "f-secure",
+                "set-sense-license-key-with-sn-mac"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Query F-Secure Status",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sn\": \"{{sn}}\",\r\n    \"mac\": \"{{mac}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/f-secure/query-status",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "f-secure",
+                "query-status"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Network Health Monthly Report",
+      "item": [
+        {
+          "name": "Get Overall Network Performance Monthly Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-health-monthly-report/aginet/overall-network-performance/{{networkId}}?month=2025-03",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-health-monthly-report",
+                "aginet",
+                "overall-network-performance",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2025-03"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Auto Fine Tuning Monthly Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-health-monthly-report/aginet/auto-fine-tuning/{{networkId}}?month=2025-03",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-health-monthly-report",
+                "aginet",
+                "auto-fine-tuning",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2025-03"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Internet Speed Monthly Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-health-monthly-report/aginet/internet-speed/{{networkId}}?month=2025-03",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-health-monthly-report",
+                "aginet",
+                "internet-speed",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2025-03"
+                },
+                {
+                  "key": "reportTitle",
+                  "value": "Upload",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Broadband Usage Monthly Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-health-monthly-report/aginet/broadband-usage/{{networkId}}?month=2025-03",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-health-monthly-report",
+                "aginet",
+                "broadband-usage",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2025-03"
+                },
+                {
+                  "key": "reportTitle",
+                  "value": "Upload",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Internet Quality Monthly Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-health-monthly-report/aginet/internet-quality/{{networkId}}?month=2025-03",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-health-monthly-report",
+                "aginet",
+                "internet-quality",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2025-03"
+                },
+                {
+                  "key": "reportTitle",
+                  "value": "Delay",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Wi-Fi Interference Monthly Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-health-monthly-report/aginet/wifi-interference/{{networkId}}?month=2025-03",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-health-monthly-report",
+                "aginet",
+                "wifi-interference",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2025-03"
+                },
+                {
+                  "key": "reportTitle",
+                  "value": "2.4GHz",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Wi-Fi Coverage Monthly Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-health-monthly-report/aginet/wifi-coverage/{{networkId}}?month=2025-03",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-health-monthly-report",
+                "aginet",
+                "wifi-coverage",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2025-03"
+                },
+                {
+                  "key": "reportTitle",
+                  "value": "Master",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Traffic Usage Monthly Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/network-health-monthly-report/aginet/traffic-usage/{{networkId}}?month=2025-03",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "network-health-monthly-report",
+                "aginet",
+                "traffic-usage",
+                "{{networkId}}"
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2025-03"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profile Management",
+      "item": [
+        {
+          "name": "List All TR Parameter Profiles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/profile-management/aginet/tr-parameter-profiles?page=0&pageSize=10&fuzzyWord&sort=profileName,asc",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "profile-management",
+                "aginet",
+                "tr-parameter-profiles"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                },
+                {
+                  "key": "fuzzyWord",
+                  "value": null
+                },
+                {
+                  "key": "sort",
+                  "value": "profileName,asc"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Geo Map",
+      "item": [
+        {
+          "name": "Batch Converting Address",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\r\n    {\r\n        \"networkId\": 123456789,\r\n        \"geomapLocation\": \"test\"\r\n    }\r\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/geomap-location-conversion/networks",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "geomap-location-conversion",
+                "networks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Batch Converting Result",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{DomainName}}/v1/openapi/geomap-location-conversion/result/{{taskId}}",
+              "protocol": "https",
+              "host": [
+                "{{DomainName}}"
+              ],
+              "path": [
+                "v1",
+                "openapi",
+                "geomap-location-conversion",
+                "result",
+                "{{taskId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GetAccessToken",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var responseBody = pm.response.json();\r",
+              "if (responseBody.errorCode == 0) {\r",
+              "    var accessToken = responseBody.result.access_token;\r",
+              "    postman.setEnvironmentVariable(\"AccessToken\", accessToken);\r",
+              "}\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "client_id",
+              "value": "{{ClientId}}",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{SecretKey}}",
+              "type": "text"
+            },
+            {
+              "key": "grant_type",
+              "value": "client_credentials",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://{{DomainName}}/v1/openapi/token",
+          "protocol": "https",
+          "host": [
+            "{{DomainName}}"
+          ],
+          "path": [
+            "v1",
+            "openapi",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "oauth2",
+    "oauth2": [
+      {
+        "key": "tokenType",
+        "value": "",
+        "type": "string"
+      },
+      {
+        "key": "accessToken",
+        "value": "{{AccessToken}}",
+        "type": "string"
+      },
+      {
+        "key": "addTokenTo",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          "function interpolate (value) {",
+          "    const {Property} = require('postman-collection');",
+          "    return Property.replaceSubstitutions(value, pm.variables.toObject());",
+          "}",
+          "",
+          "var uuid = require('uuid');",
+          "var moment = require(\"moment\")",
+          "var secretKey = pm.environment.get(\"SecretKey\");",
+          "var clientType = pm.environment.get(\"ClientType\");",
+          "var requestURI = interpolate(pm.request.url.getPath());",
+          "if (requestURI == \"/v1/openapi/token\") {",
+          "    return;",
+          "}",
+          "var requestTimeStamp = moment(new Date().toUTCString()).valueOf() / 1000;",
+          "var nonce = uuid.v4();",
+          "var requestContentBase64String = \"\";",
+          "if(pm.request.body) {",
+          "    var bodyString = interpolate(pm.request.body.toString());",
+          "    if (bodyString) {",
+          "        bodyString = JSON.stringify(JSON.parse(bodyString));",
+          "        var md5 = CryptoJS.MD5(bodyString);",
+          "        requestContentBase64String = CryptoJS.enc.Base64.stringify(md5) + \"\\n\";",
+          "    }",
+          "}",
+          "var signatureRawData  = requestContentBase64String + requestTimeStamp + \"\\n\" + nonce + \"\\n\"  + requestURI; ",
+          "var signatureBytes = CryptoJS.HmacSHA256(signatureRawData,secretKey);",
+          "if (clientType == \"OauthTwo\") {",
+          "    // Invoke getAccessToken request to refresh your AccessToken",
+          "    var accessToken = pm.environment.get(\"AccessToken\");",
+          "    var hmacKey = \"Nonce=\" + nonce + \",\" + \"Signature=\" + signatureBytes + \",\" + \"Timestamp=\" + requestTimeStamp;",
+          "    pm.request.removeHeader('X-Authorization');",
+          "    pm.request.removeHeader('Authorization');",
+          "    pm.request.addHeader({",
+          "        key: 'X-Authorization',",
+          "        value: hmacKey ",
+          "        });",
+          "    pm.request.addHeader({",
+          "        key: 'Authorization',",
+          "        value: \"Bearer \" + accessToken  ",
+          "        });",
+          "} else {",
+          "    var accessKey = pm.environment.get(\"AccessKey\");",
+          "    var hmacKey = \"Nonce=\" + nonce + \",\" + \"AccessKey=\" + accessKey + \",\" + \"Signature=\" + signatureBytes + \",\" + \"Timestamp=\" + requestTimeStamp;",
+          "    pm.request.removeHeader('X-Authorization');",
+          "    pm.request.removeHeader('Authorization');",
+          "    pm.request.addHeader({",
+          "        key: 'X-Authorization',",
+          "        value: hmacKey ",
+          "        });",
+          "}",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
